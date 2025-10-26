@@ -7,6 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart";
+import { GoalSetting } from "@/components/GoalSetting";
 import {
   BarChart,
   Bar,
@@ -441,7 +442,7 @@ export default function GitHubInsightsPage() {
             />
 
             <Tabs defaultValue="overview" className="w-full">
-              <TabsList className="grid w-full grid-cols-6">
+              <TabsList className="grid w-full grid-cols-7">
                 <TabsTrigger value="overview">Overview</TabsTrigger>
                 <TabsTrigger value="activity">Activity</TabsTrigger>
                 <TabsTrigger value="skills">Skills</TabsTrigger>
@@ -473,7 +474,10 @@ export default function GitHubInsightsPage() {
                 <TechStackBadges insights={insights} />
               </TabsContent>
 
-              <TabsContent value="history" className="space-y-6 mt-6">
+              <TabsTrigger value="history">History</TabsTrigger>
+<TabsTrigger value="goals">Goals</TabsTrigger> {/* <--- NEW TAB */}
+<TabsTrigger value="ai">AI Insights</TabsTrigger>
+             
                 <div className="flex justify-between items-center">
                   <h2 className="text-2xl font-bold">Historical Stats</h2>
                   <div className="flex gap-2">
@@ -548,7 +552,9 @@ export default function GitHubInsightsPage() {
                   </Card>
                 )}
               </TabsContent>
-
+              <TabsContent value="goals" className="space-y-6 mt-6">
+  {insights && <GoalSetting username={insights.user.login} />}
+</TabsContent>
               <TabsContent value="ai" className="space-y-6">
                 <AIInsights username={insights.user.login} onInsightsGenerated={setAiInsights} />
               </TabsContent>
